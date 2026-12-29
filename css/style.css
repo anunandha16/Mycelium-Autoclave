@@ -1,0 +1,18 @@
+:root {
+  --bg-deep: #070b0e;
+  --bg-panel: #0e171d;
+  --border-glow: #2ee6a6;
+  --accent-spore: #9eff6e;
+  --accent-heat: #ff6b4a;
+  --text-primary: #e6f4f1;
+  --text-muted: #7fa09a;
+  --font-mono: "Consolas", "Courier New", monospace;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
