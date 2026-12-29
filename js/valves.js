@@ -72,6 +72,8 @@ const valveManager = {
       gameState.movesRemaining = Math.min(gameState.maxMoves, gameState.movesRemaining + 1);
     }
 
+    audioManager.playValveSwitch(valve.isOpen);
+    particleSystem.emit(valve.x, valve.y, valve.isOpen ? "#2ee6a6" : "#ff6b4a", 14);
     camera.shake(3, 0.14);
   },
 

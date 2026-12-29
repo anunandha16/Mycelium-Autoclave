@@ -45,6 +45,8 @@ const trayManager = {
         if (tray.progress >= 100) {
           tray.sterilized = true;
           gameState.score += 100;
+          audioManager.playSterilizeChime();
+          particleSystem.emit(tray.x + tray.width / 2, tray.y, "#9eff6e", 18);
         }
       }
     }

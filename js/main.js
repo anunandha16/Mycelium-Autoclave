@@ -115,6 +115,7 @@
       pressureSystem.update(dt);
       trayManager.update(dt);
       hazardManager.update(dt, gameState.entities.player);
+      particleSystem.update(dt);
       checkLevelCompletion();
       checkLossCondition();
     }
@@ -321,6 +322,7 @@
     if (gameState.entities.player) {
       gameState.entities.player.render(ctx);
     }
+    particleSystem.render(ctx);
     pressureSystem.render(ctx);
     levelManager.renderHint(ctx);
     renderChamberStatus();
@@ -368,6 +370,7 @@
     showMainMenu();
 
     window.addEventListener("keydown", (e) => {
+      audioManager.unlock();
       if (e.code === "Escape" || e.code === "KeyP") {
         togglePause();
       } else if (e.code === "KeyR" && gameState.mode !== GAME_STATE.MENU) {
