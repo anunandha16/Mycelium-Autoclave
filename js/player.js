@@ -28,13 +28,33 @@ class Player {
   update(dt) {
     this.animTimer += dt;
 
-    // Apply gravity when airborne
-    if (!this.onGround) {
-      this.vy += GAME_CONFIG.PHYSICS.GRAVITY * dt;
+    // Horizontal movement input
+    const moveLeft = inputManager.isLeftPressed();
+    const moveRight = inputManager.isRightPressed();
+    if (moveLeft && !moveRight) {
+      this.vx = -GAME_CONFIG.PHYSICS.PLAYER_SPEED;
+    } else if (moveRight && !moveLeft) {
+      this.vx = GAME_CONFIG.PHYSICS.PLAYER_SPEED;
+    } else {
+      this.vx = 0;
     }
+
+    // Jump input when grounded
+    if (this.onGround && inputManager.isJumpPressed()) {
+      this.vy = -GAME_CONFIG.PHYSICS.JUMP_FORCE;
+      this.onGround = false;
+    }
+
+    // Apply gravity every frame; ground/platform checks re-establish onGround
+    const prevBottom = this.y + this.height;
+    this.vy += GAME_CONFIG.PHYSICS.GRAVITY * dt;
+    this.onGround = false;
 
     this.x += this.vx * dt;
     this.y += this.vy * dt;
+
+    // Platform collision detection
+    platformManager.resolveCollisions(this, prevBottom);
 
     // Clamp to cavern floor (y = HEIGHT - 56)
     const floorY = GAME_CONFIG.CANVAS.HEIGHT - 56 - this.height;
