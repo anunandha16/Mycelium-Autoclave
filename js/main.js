@@ -122,6 +122,56 @@
   }
 
   /**
+   * Shows the Main Menu overlay on startup.
+   */
+  function showMainMenu() {
+    gameState.mode = GAME_STATE.MENU;
+    showOverlay(
+      "MYCELIUM AUTOCLAVE",
+      "Navigate the fungal chamber, balance steam valves within SAFE pressure (25%-85%), and sterilize all sealed trays.",
+      "START EXPEDITION",
+      () => {
+        showLevelIntro(GAME_CONFIG.LEVELS.INITIAL);
+      }
+    );
+  }
+
+  /**
+   * Shows the Level Introduction screen before gameplay begins.
+   * @param {number} levelNum
+   */
+  function showLevelIntro(levelNum) {
+    levelManager.loadLevel(levelNum);
+    const data = levelManager.levels[levelNum];
+    gameState.mode = GAME_STATE.PAUSED;
+    showOverlay(
+      data.name.toUpperCase(),
+      `Trays: ${data.trays.length} | Move Budget: ${data.moveBudget} | Initial Pressure: ${data.initialPressure}%`,
+      "BEGIN",
+      () => {
+        hideOverlay();
+        gameState.mode = GAME_STATE.PLAYING;
+      }
+    );
+  }
+
+  /**
+   * Toggles pause/resume state.
+   */
+  function togglePause() {
+    if (gameState.mode === GAME_STATE.PLAYING) {
+      gameState.mode = GAME_STATE.PAUSED;
+      showOverlay("PAUSED", "Autoclave chamber suspended. Press ESC/P to resume or R to restart.", "RESUME", () => {
+        hideOverlay();
+        gameState.mode = GAME_STATE.PLAYING;
+      });
+    } else if (gameState.mode === GAME_STATE.PAUSED) {
+      hideOverlay();
+      gameState.mode = GAME_STATE.PLAYING;
+    }
+  }
+
+  /**
    * Checks whether all sealed trays in the current level are sterilized.
    */
   function checkLevelCompletion() {
@@ -136,9 +186,7 @@
         `All trays sterilized! Score: ${gameState.score}`,
         "PROCEED TO LEVEL 2",
         () => {
-          hideOverlay();
-          levelManager.loadLevel(gameState.currentLevel + 1);
-          gameState.mode = GAME_STATE.PLAYING;
+          showLevelIntro(gameState.currentLevel + 1);
         }
       );
     } else {
@@ -317,6 +365,16 @@
     pressureSystem.init();
     trayManager.init();
     levelManager.loadLevel(GAME_CONFIG.LEVELS.INITIAL);
+    showMainMenu();
+
+    window.addEventListener("keydown", (e) => {
+      if (e.code === "Escape" || e.code === "KeyP") {
+        togglePause();
+      } else if (e.code === "KeyR" && gameState.mode !== GAME_STATE.MENU) {
+        restartGame();
+      }
+    });
+
     gameState.isRunning = true;
     lastTimestamp = 0;
     window.requestAnimationFrame(gameLoop);
