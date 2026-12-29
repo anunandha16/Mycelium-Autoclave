@@ -13,6 +13,8 @@ const gameState = {
   mode: GAME_STATE.PLAYING,
   currentLevel: GAME_CONFIG.LEVELS.INITIAL,
   score: 0,
+  movesRemaining: 8,
+  maxMoves: 8,
   pressure: GAME_CONFIG.AUTOCLAVE.INITIAL_PRESSURE,
   elapsedTime: 0,
   fps: GAME_CONFIG.TIMING.TARGET_FPS,
@@ -42,6 +44,7 @@ function resetGameState() {
   gameState.mode = GAME_STATE.PLAYING;
   gameState.currentLevel = GAME_CONFIG.LEVELS.INITIAL;
   gameState.score = 0;
+  gameState.movesRemaining = gameState.maxMoves;
   gameState.pressure = GAME_CONFIG.AUTOCLAVE.INITIAL_PRESSURE;
   gameState.elapsedTime = 0;
   gameState.frameCount = 0;

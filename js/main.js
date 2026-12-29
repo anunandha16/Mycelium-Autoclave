@@ -14,6 +14,7 @@
     level: null,
     score: null,
     pressure: null,
+    moves: null,
     fps: null,
   };
 
@@ -37,6 +38,7 @@
     hudElements.level = document.getElementById("hud-level");
     hudElements.score = document.getElementById("hud-score");
     hudElements.pressure = document.getElementById("hud-pressure");
+    hudElements.moves = document.getElementById("hud-moves");
     hudElements.fps = document.getElementById("hud-fps");
   }
 
@@ -52,6 +54,9 @@
     }
     if (hudElements.pressure) {
       hudElements.pressure.textContent = `${Math.round(gameState.pressure)}%`;
+    }
+    if (hudElements.moves) {
+      hudElements.moves.textContent = String(gameState.movesRemaining);
     }
     if (hudElements.fps) {
       hudElements.fps.textContent = String(gameState.fps);

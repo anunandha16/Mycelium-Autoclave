@@ -44,6 +44,12 @@ const valveManager = {
    * @param {object} valve
    */
   toggleValve(valve) {
+    if (gameState.movesRemaining <= 0) {
+      camera.shake(2, 0.1);
+      return;
+    }
+
+    gameState.movesRemaining -= 1;
     valve.isOpen = !valve.isOpen;
     valve.targetRotation = valve.isOpen ? Math.PI / 2 : 0;
 
@@ -56,6 +62,16 @@ const valveManager = {
       gameState.score += 50;
       gameState.pressure = Math.min(GAME_CONFIG.AUTOCLAVE.MAX_PRESSURE, gameState.pressure + 8);
     }
+
+    // Refund 1 step only when an exact pressure match with a tray's target is achieved
+    const roundedPressure = Math.round(gameState.pressure);
+    const exactMatch = trayManager.trays.some(
+      (t) => !t.sterilized && !t.failed && t.requiredPressure === roundedPressure
+    );
+    if (exactMatch) {
+      gameState.movesRemaining = Math.min(gameState.maxMoves, gameState.movesRemaining + 1);
+    }
+
     camera.shake(3, 0.14);
   },
 
