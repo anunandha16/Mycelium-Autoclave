@@ -12,9 +12,11 @@
 
   const hudElements = {
     level: null,
-    score: null,
+    objective: null,
+    valves: null,
     pressure: null,
     moves: null,
+    warning: null,
     fps: null,
   };
 
@@ -36,9 +38,11 @@
    */
   function initHud() {
     hudElements.level = document.getElementById("hud-level");
-    hudElements.score = document.getElementById("hud-score");
+    hudElements.objective = document.getElementById("hud-objective");
+    hudElements.valves = document.getElementById("hud-valves");
     hudElements.pressure = document.getElementById("hud-pressure");
     hudElements.moves = document.getElementById("hud-moves");
+    hudElements.warning = document.getElementById("hud-warning");
     hudElements.fps = document.getElementById("hud-fps");
   }
 
@@ -49,14 +53,34 @@
     if (hudElements.level) {
       hudElements.level.textContent = String(gameState.currentLevel);
     }
-    if (hudElements.score) {
-      hudElements.score.textContent = String(gameState.score);
+    if (hudElements.objective) {
+      const done = trayManager.trays.filter((t) => t.sterilized).length;
+      hudElements.objective.textContent = `${done}/${trayManager.trays.length}`;
+    }
+    if (hudElements.valves) {
+      const open = valveManager.valves.filter((v) => v.isOpen).length;
+      hudElements.valves.textContent = `${open}/${valveManager.valves.length}`;
     }
     if (hudElements.pressure) {
       hudElements.pressure.textContent = `${Math.round(gameState.pressure)}%`;
     }
     if (hudElements.moves) {
       hudElements.moves.textContent = String(gameState.movesRemaining);
+    }
+    if (hudElements.warning) {
+      if (hazardManager.invulnTimer > 0) {
+        hudElements.warning.textContent = "SPORE HIT!";
+        hudElements.warning.className = "hud-warning warn-high";
+      } else if (pressureSystem.status === "HIGH") {
+        hudElements.warning.textContent = "OVERPRESSURE";
+        hudElements.warning.className = "hud-warning warn-high";
+      } else if (pressureSystem.status === "LOW") {
+        hudElements.warning.textContent = "LOW PRESSURE";
+        hudElements.warning.className = "hud-warning warn-low";
+      } else {
+        hudElements.warning.textContent = "SAFE";
+        hudElements.warning.className = "hud-warning warn-safe";
+      }
     }
     if (hudElements.fps) {
       hudElements.fps.textContent = String(gameState.fps);

@@ -135,3 +135,29 @@ body {
 .overlay-btn:hover {
   background: var(--accent-spore);
 }
+
+.hud-warning {
+  font-size: 0.72rem;
+  font-weight: 700;
+  padding: 2px 8px;
+  border-radius: 4px;
+  letter-spacing: 0.06em;
+}
+
+.warn-safe {
+  background: rgba(46, 230, 166, 0.16);
+  color: var(--border-glow);
+  border: 1px solid rgba(46, 230, 166, 0.45);
+}
+
+.warn-low {
+  background: rgba(245, 176, 65, 0.18);
+  color: #f5b041;
+  border: 1px solid rgba(245, 176, 65, 0.5);
+}
+
+.warn-high {
+  background: rgba(255, 107, 74, 0.22);
+  color: var(--accent-heat);
+  border: 1px solid rgba(255, 107, 74, 0.6);
+}
