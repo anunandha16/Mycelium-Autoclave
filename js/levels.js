@@ -42,7 +42,7 @@ const levelManager = {
     },
     2: {
       name: "Level 2: High-Pressure Fungal Chamber",
-      moveBudget: 10,
+      moveBudget: 7,
       initialPressure: 30,
       playerStart: { x: 60, y: GAME_CONFIG.CANVAS.HEIGHT - 56 - 48 },
       hint: "Level 2: Master the 4-valve hyphae network within SAFE pressure (25%-85%)!",

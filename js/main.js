@@ -92,6 +92,7 @@
       trayManager.update(dt);
       hazardManager.update(dt, gameState.entities.player);
       checkLevelCompletion();
+      checkLossCondition();
     }
     syncHud();
   }
@@ -116,7 +117,44 @@
           gameState.mode = GAME_STATE.PLAYING;
         }
       );
+    } else {
+      gameState.mode = GAME_STATE.WIN;
+      showOverlay(
+        "AUTOCLAVE MASTERED",
+        `All chambers sterilized! Final Score: ${gameState.score}`,
+        "PLAY AGAIN",
+        restartGame
+      );
     }
+  }
+
+  /**
+   * Checks loss conditions (tray overpressure failure or out of moves).
+   */
+  function checkLossCondition() {
+    const anyFailed = trayManager.trays.some((t) => t.failed);
+    const outOfMoves =
+      gameState.movesRemaining <= 0 && trayManager.trays.some((t) => !t.sterilized);
+
+    if (anyFailed || outOfMoves) {
+      gameState.mode = GAME_STATE.GAME_OVER;
+      const reason = anyFailed
+        ? "A sealed tray ruptured from overpressure!"
+        : "Out of moves before sterilizing all trays!";
+      showOverlay("STERILIZATION FAILED", `${reason} Score: ${gameState.score}`, "RESTART", restartGame);
+    }
+  }
+
+  /**
+   * Instantly restarts the game from Level 1.
+   */
+  function restartGame() {
+    hideOverlay();
+    resetGameState();
+    pressureSystem.init();
+    trayManager.init();
+    levelManager.loadLevel(GAME_CONFIG.LEVELS.INITIAL);
+    gameState.mode = GAME_STATE.PLAYING;
   }
 
   /**
