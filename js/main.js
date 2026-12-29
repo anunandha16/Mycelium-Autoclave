@@ -76,6 +76,9 @@
 
     camera.update(dt);
     world.update(dt);
+    if (gameState.entities.player) {
+      gameState.entities.player.update(dt);
+    }
     syncHud();
   }
 
@@ -131,6 +134,9 @@
     camera.apply(ctx);
     world.render(ctx);
     renderChamberGrid();
+    if (gameState.entities.player) {
+      gameState.entities.player.render(ctx);
+    }
     renderChamberStatus();
     camera.reset(ctx);
   }
@@ -166,6 +172,7 @@
     initHud();
     resetGameState();
     world.init();
+    gameState.entities.player = new Player(120, GAME_CONFIG.CANVAS.HEIGHT - 56 - 48);
     gameState.isRunning = true;
     lastTimestamp = 0;
     window.requestAnimationFrame(gameLoop);
