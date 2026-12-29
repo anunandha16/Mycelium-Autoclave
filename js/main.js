@@ -134,6 +134,7 @@
     camera.apply(ctx);
     world.render(ctx);
     renderChamberGrid();
+    platformManager.render(ctx);
     if (gameState.entities.player) {
       gameState.entities.player.render(ctx);
     }
@@ -170,8 +171,10 @@
   function initGame() {
     initCanvas();
     initHud();
+    inputManager.init(canvas);
     resetGameState();
     world.init();
+    platformManager.initDefaultPlatforms();
     gameState.entities.player = new Player(120, GAME_CONFIG.CANVAS.HEIGHT - 56 - 48);
     gameState.isRunning = true;
     lastTimestamp = 0;
