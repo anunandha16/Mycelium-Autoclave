@@ -82,6 +82,7 @@
       hyphaeNetwork.update(dt, gameState.entities.player);
     }
     pressureSystem.update(dt);
+    trayManager.update(dt);
     syncHud();
   }
 
@@ -139,6 +140,7 @@
     renderChamberGrid();
     platformManager.render(ctx);
     hyphaeNetwork.render(ctx, gameState.entities.player);
+    trayManager.render(ctx);
     valveManager.render(ctx, gameState.entities.player);
     if (gameState.entities.player) {
       gameState.entities.player.render(ctx);
@@ -184,6 +186,7 @@
     hyphaeNetwork.init();
     valveManager.init();
     pressureSystem.init();
+    trayManager.init();
     gameState.entities.player = new Player(120, GAME_CONFIG.CANVAS.HEIGHT - 56 - 48);
     gameState.isRunning = true;
     lastTimestamp = 0;
