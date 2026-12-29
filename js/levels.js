@@ -36,6 +36,9 @@ const levelManager = {
         { id: 0, x: 410, y: 332, width: 44, height: 18, valveId: 0, requiredPressure: 35, progress: 0, sterilized: false, failed: false, label: "T-1" },
         { id: 1, x: 665, y: 262, width: 44, height: 18, valveId: 1, requiredPressure: 45, progress: 0, sterilized: false, failed: false, label: "T-2" },
       ],
+      hazards: [
+        { baseX: 520, baseY: 515, radius: 13, rangeX: 110, rangeY: 0, speed: 1.8, phase: 0 },
+      ],
     },
     2: {
       name: "Level 2: High-Pressure Fungal Chamber",
@@ -79,6 +82,11 @@ const levelManager = {
         { id: 2, x: 755, y: 207, width: 44, height: 18, valveId: 2, requiredPressure: 65, progress: 0, sterilized: false, failed: false, label: "T-3" },
         { id: 3, x: 345, y: 182, width: 44, height: 18, valveId: 3, requiredPressure: 75, progress: 0, sterilized: false, failed: false, label: "T-4" },
       ],
+      hazards: [
+        { baseX: 480, baseY: 515, radius: 14, rangeX: 140, rangeY: 0, speed: 2.2, phase: 0 },
+        { baseX: 495, baseY: 280, radius: 12, rangeX: 0, rangeY: 65, speed: 2.4, phase: 1.2 },
+        { baseX: 690, baseY: 180, radius: 12, rangeX: 80, rangeY: 0, speed: 2.0, phase: 2.4 },
+      ],
     },
   },
 
@@ -98,6 +106,7 @@ const levelManager = {
     hyphaeNetwork.edges = data.edges.map((e) => [...e]);
     valveManager.valves = data.valves.map((v) => ({ ...v }));
     trayManager.trays = data.trays.map((t) => ({ ...t }));
+    hazardManager.init(data.hazards || []);
 
     gameState.entities.player = new Player(data.playerStart.x, data.playerStart.y);
   },

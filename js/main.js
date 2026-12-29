@@ -90,6 +90,7 @@
       }
       pressureSystem.update(dt);
       trayManager.update(dt);
+      hazardManager.update(dt, gameState.entities.player);
       checkLevelCompletion();
     }
     syncHud();
@@ -206,6 +207,7 @@
     hyphaeNetwork.render(ctx, gameState.entities.player);
     trayManager.render(ctx);
     valveManager.render(ctx, gameState.entities.player);
+    hazardManager.render(ctx);
     if (gameState.entities.player) {
       gameState.entities.player.render(ctx);
     }
