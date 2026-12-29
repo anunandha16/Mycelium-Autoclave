@@ -46,33 +46,18 @@ class Player {
     }
 
     // Apply gravity every frame; ground/platform checks re-establish onGround
-    const prevBottom = this.y + this.height;
     this.vy += GAME_CONFIG.PHYSICS.GRAVITY * dt;
     this.onGround = false;
 
+    // Separate X and Y axis resolution to prevent tunneling through solid platforms
     this.x += this.vx * dt;
+    platformManager.resolveHorizontal(this);
+
     this.y += this.vy * dt;
+    platformManager.resolveVertical(this);
 
-    // Platform collision detection
-    platformManager.resolveCollisions(this, prevBottom);
-
-    // Clamp to cavern floor (y = HEIGHT - 56)
-    const floorY = GAME_CONFIG.CANVAS.HEIGHT - 56 - this.height;
-    if (this.y >= floorY) {
-      this.y = floorY;
-      this.vy = 0;
-      this.onGround = true;
-    }
-
-    // Clamp horizontally within screen bounds
-    const maxX = GAME_CONFIG.CANVAS.WIDTH - this.width;
-    if (this.x < 0) {
-      this.x = 0;
-      this.vx = 0;
-    } else if (this.x > maxX) {
-      this.x = maxX;
-      this.vx = 0;
-    }
+    // Enforce safe chamber movement boundaries
+    platformManager.resolveWorldBounds(this);
 
     // Update facing direction
     if (this.vx > 5) {
