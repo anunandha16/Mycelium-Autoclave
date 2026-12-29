@@ -74,6 +74,8 @@
       fpsFrames = 0;
     }
 
+    camera.update(dt);
+    world.update(dt);
     syncHud();
   }
 
@@ -126,12 +128,11 @@
    * Renders the current frame to the 2D canvas.
    */
   function render() {
-    const { WIDTH, HEIGHT, BG_COLOR } = GAME_CONFIG.CANVAS;
-    ctx.fillStyle = BG_COLOR;
-    ctx.fillRect(0, 0, WIDTH, HEIGHT);
-
+    camera.apply(ctx);
+    world.render(ctx);
     renderChamberGrid();
     renderChamberStatus();
+    camera.reset(ctx);
   }
 
   /**
@@ -164,6 +165,7 @@
     initCanvas();
     initHud();
     resetGameState();
+    world.init();
     gameState.isRunning = true;
     lastTimestamp = 0;
     window.requestAnimationFrame(gameLoop);
