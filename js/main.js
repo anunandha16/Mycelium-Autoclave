@@ -151,6 +151,7 @@
       gameState.entities.player.render(ctx);
     }
     pressureSystem.render(ctx);
+    levelManager.renderHint(ctx);
     renderChamberStatus();
     camera.reset(ctx);
   }
@@ -192,7 +193,7 @@
     valveManager.init();
     pressureSystem.init();
     trayManager.init();
-    gameState.entities.player = new Player(120, GAME_CONFIG.CANVAS.HEIGHT - 56 - 48);
+    levelManager.loadLevel(GAME_CONFIG.LEVELS.INITIAL);
     gameState.isRunning = true;
     lastTimestamp = 0;
     window.requestAnimationFrame(gameLoop);
