@@ -58,10 +58,17 @@ const world = {
    */
   renderBackground(ctx) {
     const { WIDTH, HEIGHT } = GAME_CONFIG.CANVAS;
+    const isLevel2 = gameState.currentLevel === 2;
     const grad = ctx.createLinearGradient(0, 0, 0, HEIGHT);
-    grad.addColorStop(0, "#05090c");
-    grad.addColorStop(0.55, "#0b161c");
-    grad.addColorStop(1, "#102127");
+    if (isLevel2) {
+      grad.addColorStop(0, "#0b060a");
+      grad.addColorStop(0.55, "#190d14");
+      grad.addColorStop(1, "#261419");
+    } else {
+      grad.addColorStop(0, "#05090c");
+      grad.addColorStop(0.55, "#0b161c");
+      grad.addColorStop(1, "#102127");
+    }
     ctx.fillStyle = grad;
     ctx.fillRect(0, 0, WIDTH, HEIGHT);
 
