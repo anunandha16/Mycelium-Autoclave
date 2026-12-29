@@ -78,6 +78,7 @@
     world.update(dt);
     if (gameState.entities.player) {
       gameState.entities.player.update(dt);
+      hyphaeNetwork.update(dt, gameState.entities.player);
     }
     syncHud();
   }
@@ -135,6 +136,7 @@
     world.render(ctx);
     renderChamberGrid();
     platformManager.render(ctx);
+    hyphaeNetwork.render(ctx, gameState.entities.player);
     if (gameState.entities.player) {
       gameState.entities.player.render(ctx);
     }
@@ -175,6 +177,7 @@
     resetGameState();
     world.init();
     platformManager.initDefaultPlatforms();
+    hyphaeNetwork.init();
     gameState.entities.player = new Player(120, GAME_CONFIG.CANVAS.HEIGHT - 56 - 48);
     gameState.isRunning = true;
     lastTimestamp = 0;
