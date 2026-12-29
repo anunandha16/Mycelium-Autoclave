@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Mycelium Autoclave</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <main id="game-container">
+    <canvas id="game-canvas" width="960" height="600" aria-label="Mycelium Autoclave Game Canvas"></canvas>
+
+    <header id="hud" class="hud" aria-live="polite">
+      <div class="hud-group">
+        <span class="hud-label">LEVEL</span>
+        <span id="hud-level" class="hud-value">1</span>
+      </div>
+      <div class="hud-group">
+        <span class="hud-label">SCORE</span>
+        <span id="hud-score" class="hud-value">0</span>
+      </div>
+      <div class="hud-group">
+        <span class="hud-label">PRESSURE</span>
+        <span id="hud-pressure" class="hud-value">100%</span>
+      </div>
+      <div class="hud-group">
+        <span class="hud-label">FPS</span>
+        <span id="hud-fps" class="hud-value">60</span>
+      </div>
+    </header>
+
+    <section id="ui-overlay" class="ui-overlay hidden" aria-hidden="true"></section>
+  </main>
+
+  <script src="js/config.js"></script>
+  <script src="js/state.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>
