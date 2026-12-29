@@ -78,6 +78,7 @@
     world.update(dt);
     if (gameState.entities.player) {
       gameState.entities.player.update(dt);
+      valveManager.update(dt, gameState.entities.player);
       hyphaeNetwork.update(dt, gameState.entities.player);
     }
     syncHud();
@@ -137,6 +138,7 @@
     renderChamberGrid();
     platformManager.render(ctx);
     hyphaeNetwork.render(ctx, gameState.entities.player);
+    valveManager.render(ctx, gameState.entities.player);
     if (gameState.entities.player) {
       gameState.entities.player.render(ctx);
     }
@@ -178,6 +180,7 @@
     world.init();
     platformManager.initDefaultPlatforms();
     hyphaeNetwork.init();
+    valveManager.init();
     gameState.entities.player = new Player(120, GAME_CONFIG.CANVAS.HEIGHT - 56 - 48);
     gameState.isRunning = true;
     lastTimestamp = 0;
