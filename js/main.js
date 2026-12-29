@@ -81,14 +81,73 @@
 
     camera.update(dt);
     world.update(dt);
-    if (gameState.entities.player) {
-      gameState.entities.player.update(dt);
-      valveManager.update(dt, gameState.entities.player);
-      hyphaeNetwork.update(dt, gameState.entities.player);
+
+    if (gameState.mode === GAME_STATE.PLAYING) {
+      if (gameState.entities.player) {
+        gameState.entities.player.update(dt);
+        valveManager.update(dt, gameState.entities.player);
+        hyphaeNetwork.update(dt, gameState.entities.player);
+      }
+      pressureSystem.update(dt);
+      trayManager.update(dt);
+      checkLevelCompletion();
     }
-    pressureSystem.update(dt);
-    trayManager.update(dt);
     syncHud();
+  }
+
+  /**
+   * Checks whether all sealed trays in the current level are sterilized.
+   */
+  function checkLevelCompletion() {
+    if (trayManager.trays.length === 0) return;
+    const allSterilized = trayManager.trays.every((t) => t.sterilized);
+    if (!allSterilized) return;
+
+    if (gameState.currentLevel < GAME_CONFIG.LEVELS.TOTAL) {
+      gameState.mode = GAME_STATE.LEVEL_COMPLETE;
+      showOverlay(
+        "LEVEL 1 COMPLETE",
+        `All trays sterilized! Score: ${gameState.score}`,
+        "PROCEED TO LEVEL 2",
+        () => {
+          hideOverlay();
+          levelManager.loadLevel(gameState.currentLevel + 1);
+          gameState.mode = GAME_STATE.PLAYING;
+        }
+      );
+    }
+  }
+
+  /**
+   * Displays the UI overlay with a title, message, and action button.
+   */
+  function showOverlay(title, message, buttonText, onAction) {
+    const overlay = document.getElementById("ui-overlay");
+    if (!overlay) return;
+    overlay.innerHTML = `
+      <div class="overlay-card">
+        <h2 class="overlay-title">${title}</h2>
+        <p class="overlay-text">${message}</p>
+        <button id="overlay-action-btn" class="overlay-btn">${buttonText}</button>
+      </div>
+    `;
+    overlay.classList.remove("hidden");
+    overlay.setAttribute("aria-hidden", "false");
+    const btn = document.getElementById("overlay-action-btn");
+    if (btn) {
+      btn.addEventListener("click", onAction, { once: true });
+    }
+  }
+
+  /**
+   * Hides the UI overlay.
+   */
+  function hideOverlay() {
+    const overlay = document.getElementById("ui-overlay");
+    if (!overlay) return;
+    overlay.classList.add("hidden");
+    overlay.setAttribute("aria-hidden", "true");
+    overlay.innerHTML = "";
   }
 
   /**

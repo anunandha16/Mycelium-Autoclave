@@ -5,6 +5,7 @@ const GAME_STATE = Object.freeze({
   MENU: "MENU",
   PLAYING: "PLAYING",
   PAUSED: "PAUSED",
+  LEVEL_COMPLETE: "LEVEL_COMPLETE",
   WIN: "WIN",
   GAME_OVER: "GAME_OVER",
 });
