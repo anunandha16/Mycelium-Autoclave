@@ -81,6 +81,7 @@
       valveManager.update(dt, gameState.entities.player);
       hyphaeNetwork.update(dt, gameState.entities.player);
     }
+    pressureSystem.update(dt);
     syncHud();
   }
 
@@ -142,6 +143,7 @@
     if (gameState.entities.player) {
       gameState.entities.player.render(ctx);
     }
+    pressureSystem.render(ctx);
     renderChamberStatus();
     camera.reset(ctx);
   }
@@ -181,6 +183,7 @@
     platformManager.initDefaultPlatforms();
     hyphaeNetwork.init();
     valveManager.init();
+    pressureSystem.init();
     gameState.entities.player = new Player(120, GAME_CONFIG.CANVAS.HEIGHT - 56 - 48);
     gameState.isRunning = true;
     lastTimestamp = 0;
